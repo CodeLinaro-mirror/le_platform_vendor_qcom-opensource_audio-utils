@@ -29,9 +29,12 @@
 #include <stdio.h>
 #include <string.h>
 
-#include <log/log.h>
-
 #include <tinyalsa/asoundlib.h>
+
+#define ALOGE
+#define ALOGW
+#define ALOGD
+#define ALOGV
 
 #define BUF_SIZE 1024
 #define MIXER_XML_PATH "/system/etc/mixer_paths.xml"
