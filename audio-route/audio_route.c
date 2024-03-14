@@ -16,7 +16,7 @@
  *
  *Changes from Qualcomm Innovation Center are provided under the following license:
  *
- *Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ *Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
  *SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
@@ -31,10 +31,12 @@
 
 #include <tinyalsa/asoundlib.h>
 
-#define ALOGE
-#define ALOGW
-#define ALOGD
-#define ALOGV
+#include <syslog.h>
+#define ALOGE(fmt, arg...) syslog (LOG_ERR, fmt, ##arg)
+#define ALOGI(fmt, arg...) syslog (LOG_INFO, fmt, ##arg)
+#define ALOGD(fmt, arg...) syslog (LOG_DEBUG, fmt, ##arg)
+#define ALOGV(fmt, arg...) syslog (LOG_NOTICE, fmt, ##arg)
+#define ALOGW(fmt, arg...) syslog (LOG_NOTICE, fmt, ##arg)
 
 #define BUF_SIZE 1024
 #define MIXER_XML_PATH "/system/etc/mixer_paths.xml"
