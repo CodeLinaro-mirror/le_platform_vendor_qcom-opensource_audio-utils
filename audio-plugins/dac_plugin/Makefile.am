@@ -11,6 +11,9 @@ AM_CFLAGS = -Wall \
 
 AM_CFLAGS += -I $(top_srcdir)/inc/
 
+if IS_QCS8300
+AM_CFLAGS += -DPLATFORM_MONACO
+endif
 
 h_sources = inc/dac_plugin.h
 
