@@ -25,8 +25,25 @@ AC_PROG_LN_S
 AC_PROG_MAKE_SET
 PKG_PROG_PKG_CONFIG
 
+m4_define([LT_MAJOR], [1])
+m4_define([LT_MINOR], [0])
+m4_define([LT_PATCH], [0])
+
+AC_SUBST([LT_VERSION], LT_MAJOR.LT_MINOR.LT_PATCH)
+AC_SUBST([LT_VERSION_NUMBER], LT_MAJOR:LT_MINOR:LT_PATCH)
+
 # Checks for header files.
 AC_CHECK_HEADERS([stdint.h stdlib.h string.h])
+
+AC_ARG_ENABLE([qcs8300],
+        [  --enable-qcs8300  Enable monaco functionality],
+        [case "${enableval}" in
+           yes) qcs8300=true ;;
+           no)  qcs8300=false ;;
+        *) AC_MSG_ERROR([bad value ${enableval} for --enable-qcs8300]) ;;
+        esac],[qcs8300=false])
+
+AM_CONDITIONAL([IS_QCS8300], [test x$qcs8300 = xtrue -o x$all = xtrue])
 
 AC_ARG_WITH([glib],
       AC_HELP_STRING([--with-glib],
