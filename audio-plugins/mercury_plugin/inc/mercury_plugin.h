@@ -1,9 +1,10 @@
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 #include "codec_plugin.h"
 #include <stdint.h>
+#include <stdbool.h>
 #ifndef _MER_PLUGIN_H_
 #define _MER_PLUGIN_H_
 
@@ -18,6 +19,6 @@ void *lib_handle;
 int32_t (*mer_init)(void);
 int32_t (*mer_deinit)(void);
 int32_t (*mer_audio_pchime)(void);
-int32_t (*mer_enable_tdm_path)(bool);
+int32_t (*mer_enable_tdm_path)(bool enable);
 
 #endif //_MER_PLUGIN_H_
