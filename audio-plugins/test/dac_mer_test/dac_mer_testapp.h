@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
@@ -23,12 +23,10 @@ typedef enum {
     CDC_PLUGIN_TEST_NONE = 0,
     CDC_PLUGIN_TEST_FLASH_MERCURY = 1,
     CDC_PLUGIN_TEST_SOC_MERCURY_SETUP = 2,
-    CDC_PLUGIN_TEST_SOC_DAC_SETUP = 3,
-    CDC_PLUGIN_TEST_MERCURY_PCHIME = 4,
-    CDC_PLUGIN_TEST_SOC_STOP_MERCURY_SETUP = 5,
-    CDC_PLUGIN_TEST_SOC_STOP_DAC_SETUP = 6,
-    CDC_PLUGIN_TEST_STOP_APP = 7,
-    CDC_PLUGIN_TEST_MAX = 8,
+    CDC_PLUGIN_TEST_MERCURY_PCHIME = 3,
+    CDC_PLUGIN_TEST_SOC_STOP_MERCURY_SETUP = 4,
+    CDC_PLUGIN_TEST_STOP_APP = 5,
+    CDC_PLUGIN_TEST_MAX = 6,
 }input_id_t;
 
 typedef enum {
