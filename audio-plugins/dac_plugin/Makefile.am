@@ -11,6 +11,10 @@ AM_CFLAGS = -Wall \
 
 AM_CFLAGS += -I $(top_srcdir)/inc/
 
+if USE_VERSIONED_SO
+AM_CPPFLAGS = -DUSE_VERSIONED_SO
+endif
+
 if IS_QCS8300
 AM_CFLAGS += -DPLATFORM_MONACO
 endif

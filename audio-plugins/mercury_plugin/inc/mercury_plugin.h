@@ -7,7 +7,11 @@
 #ifndef _MER_PLUGIN_H_
 #define _MER_PLUGIN_H_
 
+#ifdef USE_VERSIONED_SO
+#define LIB_MER "/usr/lib/libaudio_mercury.so.1"
+#else
 #define LIB_MER "/usr/lib/libaudio_mercury.so"
+#endif
 
 /* Payload for device config.*/
 typedef struct mer_param {

@@ -8,7 +8,12 @@
 #ifndef _DAC_PLUGIN_H_
 #define _DAC_PLUGIN_H_
 
+#ifdef USE_VERSIONED_SO
+#define LIB_DAC "/usr/lib/libaudio_dac.so.1"
+#else
 #define LIB_DAC "/usr/lib/libaudio_dac.so"
+#endif
+
 #define I2C_DEVICE_ADDR  0x4C
 #ifdef PLATFORM_MONACO
 #define I2C_DEVICE       15

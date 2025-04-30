@@ -10,8 +10,14 @@
 #include <unistd.h>
 #include <stdbool.h>
 #include "dac_mer_testapp.h"
+
+#ifdef USE_VERSIONED_SO
+#define MERCURY_PLUGIN "/usr/lib/libmercury_plugin.so.1"
+#define DAC_PLUGIN "/usr/lib/libdac_plugin.so.1"
+#else
 #define MERCURY_PLUGIN "/usr/lib/libmercury_plugin.so"
 #define DAC_PLUGIN "/usr/lib/libdac_plugin.so"
+#endif
 
 state_t mer_state = CDC_STATE_NONE;
 state_t dac_state = CDC_STATE_NONE;

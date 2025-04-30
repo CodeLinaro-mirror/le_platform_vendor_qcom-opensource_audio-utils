@@ -45,6 +45,13 @@ AC_ARG_ENABLE([qcs8300],
 
 AM_CONDITIONAL([IS_QCS8300], [test x$qcs8300 = xtrue -o x$all = xtrue])
 
+
+AC_ARG_WITH([versioned-lib],
+    AS_HELP_STRING([use versioned (default is no)]),
+    [with_versioned_lib=$withval],
+    [with_versioned_lib=no])
+AM_CONDITIONAL([USE_VERSIONED_SO], [test "x${with_versioned_lib}" = "xyes"])
+
 AC_ARG_WITH([glib],
       AC_HELP_STRING([--with-glib],
          [enable glib, Build against glib. Use this when building for HLOS systems which use glib]))
