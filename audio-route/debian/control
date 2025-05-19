@@ -9,6 +9,7 @@ Build-Depends:
  libglib2.0-dev,
  libtinyalsa2,
  libtinyalsa-dev,
+ libexpat1-dev,
 Standards-Version: 4.6.2
 Homepage: https://git.codelinaro.org/clo/le/platform/vendor/qcom-opensource/audio-utils
 
