@@ -7,6 +7,10 @@ AM_CFLAGS = -Wall \
 
 AM_CFLAGS += -I $(top_srcdir)/inc/
 
+if USE_VERSIONED_SO
+AM_CPPFLAGS = -DUSE_VERSIONED_SO
+endif
+
 h_sources = inc/mercury_plugin.h
 
 c_sources = src/mercury_plugin.c

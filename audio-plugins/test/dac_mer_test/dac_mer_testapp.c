@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 #include <stdio.h>
@@ -10,8 +10,14 @@
 #include <unistd.h>
 #include <stdbool.h>
 #include "dac_mer_testapp.h"
+
+#ifdef USE_VERSIONED_SO
+#define MERCURY_PLUGIN "/usr/lib/libmercury_plugin.so.1"
+#define DAC_PLUGIN "/usr/lib/libdac_plugin.so.1"
+#else
 #define MERCURY_PLUGIN "/usr/lib/libmercury_plugin.so"
 #define DAC_PLUGIN "/usr/lib/libdac_plugin.so"
+#endif
 
 state_t mer_state = CDC_STATE_NONE;
 state_t dac_state = CDC_STATE_NONE;
@@ -130,8 +136,8 @@ int main(int argc, char *argv[])
 
         printf("\n\n\nPlease input the number corresponding to the operation you’d like to"
                 " perform.\nPlease note that SOC to DAC path support is currently unavailable.\n");
-        printf("1: Flash mercury\t\t2: SOC mercury\n3: SOC DAC\t\t\t4: Mercury Pchime\n5: Stop "
-                "SOC mercury\t\t6: Stop SOC DAC\n7: Stop test app\n");
+        printf("1: Flash mercury\t\t2: SOC mercury\n3: Mercury Pchime\t\t4: Stop SOC mercury\n"
+               "5: Stop test app\n");
 
         fflush (stdout);
         p = fgets (buf, 16, stdin);
@@ -183,27 +189,6 @@ int main(int argc, char *argv[])
                     if (rc != 0)
                         printf("Failed to setup playback path\n");
                 }
-                break;
-
-            case CDC_PLUGIN_TEST_SOC_DAC_SETUP:
-                //TODO: Integrate SOC to DAC path setup logic.
-                /*
-                rc = setup_dac(&dac_plugin_handle, CDC_SOC_AUDIO);
-                if (rc != 0)
-                    printf("Failed to setup playback path\n");
-                */
-                printf("This option is currently unsupported.\n");
-                break;
-
-            case CDC_PLUGIN_TEST_SOC_STOP_DAC_SETUP:
-                //TODO: Integrate SOC to DAC path tear down logic.
-                /*
-                if ((dac_state == CDC_STATE_START) || (dac_state == CDC_STATE_INIT)) {
-                    rc = (*dac_plugin_deinit)(&dac_plugin_handle);
-                    dac_state = CDC_STATE_STOP;
-                }
-                */
-                printf("This option is currently unsupported.\n");
                 break;
 
             case CDC_PLUGIN_TEST_SOC_STOP_MERCURY_SETUP:

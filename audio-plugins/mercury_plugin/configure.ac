@@ -41,5 +41,12 @@ AC_SUBST([CC])
 PKG_CHECK_MODULES([AUDIOPLUGINHEADERS], [audio-plugin-headers])
 AC_SUBST([AUDIOPLUGINHEADERS_CFLAGS])
 
+AC_ARG_WITH([versioned-lib],
+    AS_HELP_STRING([use versioned (default is no)]),
+    [with_versioned_lib=$withval],
+    [with_versioned_lib=no])
+AM_CONDITIONAL([USE_VERSIONED_SO], [test "x${with_versioned_lib}" = "xyes"])
+
+
 AC_CONFIG_FILES([Makefile])
 AC_OUTPUT
