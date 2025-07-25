@@ -6,7 +6,7 @@
 # Requires autoconf tool later than 2.69
 AC_PREREQ([2.69])
 # Initialize the DAC plugin package version 1.0.0
-AC_INIT([dac_plugin], 1.0.0)
+AC_INIT([dac_plugin], 1.1.0)
 # Does not strictly follow GNU Coding standards
 AM_INIT_AUTOMAKE([foreign])
 # Disables auto rebuilding of configure, Makefile.ins
