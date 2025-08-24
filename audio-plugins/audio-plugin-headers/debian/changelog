@@ -1,3 +1,9 @@
+qcom-audio-plugin-headers (1.0.1) unstable; urgency=low
+
+  * Updated package control file metadata.
+
+ -- Tejas Vijay Kanfade <tkanfade@qti.qualcomm.com>  Fri, 25 Jul 2025 00:58:43 -0700
+
 qcom-audio-plugin-headers (1.0.0) unstable; urgency=low
 
   * Initial release.

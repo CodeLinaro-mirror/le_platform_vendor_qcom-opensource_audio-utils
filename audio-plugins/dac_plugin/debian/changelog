@@ -1,3 +1,10 @@
+qcom-dac-plugin (1.1.0) unstable; urgency=low
+
+  * Added dlopen flag for versioned shared objects.
+  * Updated package control file metadata.
+
+ -- Tejas Vijay Kanfade <tkanfade@qti.qualcomm.com>  Fri, 25 Jul 2025 01:05:50 -0700
+
 qcom-dac-plugin (1.0.0) unstable; urgency=low
 
   * Initial release.

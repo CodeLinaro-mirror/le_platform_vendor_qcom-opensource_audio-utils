@@ -1,3 +1,10 @@
+qcom-mercury-plugin (1.1.0) unstable; urgency=low
+
+  * Added dlopen flag for versioned shared objects.
+  * Updated package control file metadata.
+
+ -- Tejas Vijay Kanfade <tkanfade@qti.qualcomm.com>  Fri, 25 Jul 2025 02:15:56 -0700
+
 qcom-mercury-plugin (1.0.0) unstable; urgency=low
 
   * Initial release.

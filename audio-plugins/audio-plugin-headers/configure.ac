@@ -7,7 +7,7 @@
 # Requires autoconf tool later than 2.61
 AC_PREREQ(2.61)
 # Initialize the audio plugins header package version 1.0.0
-AC_INIT([audio-plugin-headers],1.0.0)
+AC_INIT([audio-plugin-headers],1.0.1)
 # Does not strictly follow GNU Coding standards
 AM_INIT_AUTOMAKE([foreign])
 # defines some macros variable to be included by source
